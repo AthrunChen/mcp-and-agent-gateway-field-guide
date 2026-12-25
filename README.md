@@ -51,9 +51,17 @@ npx -y github:AthrunChen/multi-agent-gateway-starter demo
 # 3. Verify 7-lane gateway conformance (Chat, Responses, Anthropic, Images, Failover)
 npx -y github:AthrunChen/llm-gateway-smoke demo
 
-# 4. Run zero-dep multimodal MCP server (indexed on TensorBlock MCP Index)
+# 4. Run zero-dep multimodal MCP server (v1.2.0, Glama Rated A & TensorBlock MCP Index)
 npx -y github:AthrunChen/ainestra-multimodal-mcp
 ```
+
+---
+
+## Live Official Ecosystem Integrations
+
+- **[Glama Rated-A MCP Server (`v1.2.0`)](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)**: Reference implementation of MCP `2025-03-26` tool annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) & strict `additionalProperties: false` schemas across 10 tools.
+- **[Official Dify Plugin Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**: Live plugin `athrunchen/ainestra` with multi-group `route_slug/model` routing, `Retry-After` retries & `fallback_model` failover.
+- **[DeepChat Desktop Client](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)**: Native built-in Ainestra Cloud provider merged upstream.
 
 ---
 
