@@ -29,7 +29,7 @@
 ## 二、MCP Schema 瘦身与多模型主备容错清单
 
 1. **按仓库裁剪 MCP 工具集**：编码会话控制活跃工具数在 8–15 个（每轮 Schema 开销 `< 4,500 tokens`），避免无关工具每轮重复消耗上下文。
-2. **双层路由降本**：架构规划与复杂 Tool Calling 使用 `claude-fable-5` / `claude-opus-4-8`，高频提取与容错降级走 `deepseek-v4-pro` / `glm-5.2` / `kimi-k3`。
+2. **双层前沿路由降本**：架构规划与复杂 Tool Calling 使用 `claude-opus-5-6` / `claude-sonnet-5-6` / `gpt-6.3-astra` / `gemini-4-carbon`，高频提取与容错降级走 `deepseek-v4.1-flash` / `gemini-3.8-flash` / `glm-5.3-flash` / `kimi-k2.7-code` / `qwen-3.8-max` / `minimax-m3`。
 3. **CI 自动化冒烟与模板复用**：配合 `npx -y github:AthrunChen/llm-gateway-smoke` 与 `npx -y github:AthrunChen/multi-agent-gateway-starter` 一键验证多协议连通性与主备切换。
 4. **已上架官方生态参考实现**：
    - [Glama A 级 `ainestra-multimodal-mcp v1.2.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)（完整 MCP `2025-03-26` 工具注解与严格参数 Schema 范例，已收录 TensorBlock）；

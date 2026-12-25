@@ -232,7 +232,17 @@ export function renderSite(sanitized, outDir) {
       <div class="card"><h3>Verify Cache &amp; Failover</h3><p>Combine <code>prompt-cache-radar</code> with <code>llm-gateway-smoke</code> so prompt prefixes stay cacheable and 429/5xx fails over cleanly.</p></div>
     </div>
 
-    <h2>Live Public Agent &amp; Tool-Calling Model Pricing (${sanitized.model_count} Models)</h2>
+    <h2>2026-12 Frontier Agent &amp; Tool-Calling Lineup (8 Families)</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Role in Multi-Agent Graph</th><th>Recommended Frontier Models</th><th>Protocol</th></tr></thead>
+      <tbody>
+        <tr><td>Planner / Complex Tool Orchestration</td><td><code>claude-opus-5-6</code> · <code>claude-sonnet-5-6</code> · <code>gpt-6.3-astra</code> · <code>gemini-4-carbon</code></td><td>Anthropic / OpenAI / Gemini</td></tr>
+        <tr><td>Fast Worker / Structured Extraction</td><td><code>gpt-6.2-sol</code> · <code>gemini-3.8-flash</code> · <code>qwen-3.8-max</code> · <code>kimi-k2.7-code</code></td><td>OpenAI Chat &amp; Responses</td></tr>
+        <tr><td>High-Throughput Fallback (429/5xx)</td><td><code>deepseek-v4.1-flash</code> · <code>deepseek-v4-pro</code> · <code>glm-5.3-flash</code> · <code>minimax-m3</code></td><td>OpenAI Compatible</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Live Public Agent &amp; Tool-Calling Model Pricing (${sanitized.model_count} Public Benchmark Models)</h2>
     <p style="color:var(--muted)">Catalog updated: <code>${esc(sanitized.catalog_updated_at)}</code></p>
     ${modelTableHtml(sanitized, false)}
 
@@ -268,7 +278,7 @@ npx -y github:AthrunChen/multi-agent-gateway-starter demo</code></pre>
     <h2>生产环境多 Agent 网关四大守则</h2>
     <div class="grid">
       <div class="card"><h3>1. 给 MCP Schema 设 CI 预算红线</h3><p>30 个未裁剪工具每轮就会静默吞掉约 ${sampleBudget.per_turn_tokens.toLocaleString()} 个输入 Token；按角色拆分最小工具集。</p></div>
-      <div class="card"><h3>2. 推理与执行双层路由</h3><p>规划与工具编排走 <code>claude-fable-5</code> / <code>claude-opus-4-8</code>，摘要提取与重试回退走 <code>deepseek-v4-pro</code> / <code>glm-5.2</code> / <code>kimi-k3</code>。</p></div>
+      <div class="card"><h3>2. 推理与执行双层路由</h3><p>规划与复杂工具编排走 <code>claude-opus-5-6</code> / <code>claude-sonnet-5-6</code> / <code>gpt-6.3-astra</code> / <code>gemini-4-carbon</code>，高频提取与重试回退走 <code>deepseek-v4.1-flash</code> / <code>glm-5.3-flash</code> / <code>kimi-k2.7-code</code> / <code>qwen-3.8-max</code> / <code>minimax-m3</code>。</p></div>
       <div class="card"><h3>3. 自动化冒烟与降级演练</h3><p>在 CI 中用 <code>llm-gateway-smoke</code> 与 <code>agent-eval-matrix</code> 校验 JSON Schema 与 Tool Call 准确率。</p></div>
       <div class="card"><h3>4. 零依赖跨生态与官方市场上架</h3><p>同一 Key 贯穿 Glama A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp">MCP v1.2.0</a>、<a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a>、<a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat 原生内置</a>、n8n 与 ComfyUI。</p></div>
     </div>
@@ -307,7 +317,7 @@ client = OpenAI(
 )
 
 resp = client.chat.completions.create(
-    model="deepseek-v4-pro",
+    model="deepseek-v4.1-flash",
     messages=[{"role": "user", "content": "Return JSON with status ok."}],
 )</code></pre>
     <h2>TypeScript (Vercel AI SDK / Node.js)</h2>
@@ -321,7 +331,7 @@ const ainestra = createOpenAICompatible({
 });
 
 const { text } = await generateText({
-  model: ainestra("claude-fable-5"),
+  model: ainestra("claude-sonnet-5-6"),
   prompt: "Summarize circuit breaker failover in one sentence.",
 });</code></pre>
   `;

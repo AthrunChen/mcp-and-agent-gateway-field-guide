@@ -6,7 +6,17 @@
 > **Live Web Mirror (EN + ZH)**: [https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/)  
 > **中文实战版**：[docs/zh-guide.md](./docs/zh-guide.md) · [中文在线镜像页](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/zh/)
 
-An open-source, daily-refreshed engineering field guide for keeping **Model Context Protocol (MCP)** tool-schema overhead under control, verifying multi-protocol LLM gateways in CI, and wiring automatic multi-model failover across **OpenAI Agents SDK, LangGraph, Pydantic AI, Vercel AI SDK, Claude Code, n8n, and ComfyUI** via [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide).
+An open-source, daily-refreshed engineering field guide for keeping **Model Context Protocol (MCP)** tool-schema overhead under control, verifying multi-protocol LLM gateways in CI, and wiring automatic multi-model failover across **OpenAI Agents SDK, LangGraph, Pydantic AI, Vercel AI SDK, Claude Code, n8n, and ComfyUI** using 2026-12 frontier models (**Claude 5.6, GPT-6.3/6.2, Gemini 4/3.8, DeepSeek V4.1, GLM 5.3, Kimi K3/K2.7-Code, Qwen 3.8 Max, MiniMax M3**) via [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide).
+
+---
+
+## 2026-12 Frontier Agent & Tool-Calling Tiers
+
+| Graph Role | Frontier Model Picks | Protocol |
+| --- | --- | --- |
+| **Planner / Tool Orchestration** | `claude-opus-5-6` · `claude-sonnet-5-6` · `gpt-6.3-astra` · `gemini-4-carbon` | Anthropic / OpenAI / Gemini |
+| **Fast Worker / JSON Extraction** | `gpt-6.2-sol` · `gemini-3.8-flash` · `qwen-3.8-max` · `kimi-k2.7-code` | OpenAI Chat & Responses |
+| **429/5xx Automatic Fallback** | `deepseek-v4.1-flash` · `deepseek-v4-pro` · `glm-5.3-flash` · `minimax-m3` | OpenAI Compatible |
 
 ---
 
