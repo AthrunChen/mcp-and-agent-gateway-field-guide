@@ -32,5 +32,5 @@
 2. **双层前沿路由降本**：架构规划与复杂 Tool Calling 使用 `claude-opus-5-6` / `claude-sonnet-5-6` / `gpt-6.3-astra` / `gemini-4-carbon`，高频提取与容错降级走 `deepseek-v4.1-flash` / `gemini-3.8-flash` / `glm-5.3-flash` / `kimi-k2.7-code` / `qwen-3.8-max` / `minimax-m3`。
 3. **CI 自动化冒烟与模板复用**：配合 `npx -y github:AthrunChen/llm-gateway-smoke` 与 `npx -y github:AthrunChen/multi-agent-gateway-starter` 一键验证多协议连通性与主备切换。
 4. **已上架官方生态参考实现**：
-   - [Glama A 级 `ainestra-multimodal-mcp v1.2.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)（完整 MCP `2025-03-26` 工具注解与严格参数 Schema 范例，已收录 TensorBlock）；
+   - [全球官方 MCP Registry（5 项在架 `active` 服务）](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) 与 [Glama A 级 `ainestra-multimodal-mcp v1.3.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)（全部升级 MCP `2025-03-26` 工具注解 + `.mcpb` 扩展包）；
    - [Dify 官方插件市场 `athrunchen/ainestra`](https://marketplace.dify.ai/plugins/athrunchen/ainestra)（已正式上架）与 [DeepChat 原生内置供应商](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)（已合入）。

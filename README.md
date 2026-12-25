@@ -69,7 +69,7 @@ npx -y github:AthrunChen/ainestra-multimodal-mcp
 
 ## Live Official Ecosystem Integrations
 
-- **[Glama Rated-A MCP Server (`v1.2.0`)](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)**: Reference implementation of MCP `2025-03-26` tool annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) & strict `additionalProperties: false` schemas across 10 tools.
+- **[Official Global MCP Registry (5 Live Active Servers)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen)**: Published with MCP `2025-03-26` tool annotations, strict schemas & SHA-256 `.mcpb` bundles (`ainestra-multimodal-mcp v1.3.0` [Glama Rated A](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp), `prompt-cache-radar`, `mcp-tool-token-budget`, `hyperframes-ai-assets`, `toonflow-media-bridge`).
 - **[Official Dify Plugin Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**: Live plugin `athrunchen/ainestra` with multi-group `route_slug/model` routing, `Retry-After` retries & `fallback_model` failover.
 - **[DeepChat Desktop Client](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)**: Native built-in Ainestra Cloud provider merged upstream.
 

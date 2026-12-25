@@ -248,7 +248,7 @@ export function renderSite(sanitized, outDir) {
 
     <h2>Verified Live Ecosystem Integrations</h2>
     <div class="grid">
-      <div class="card"><h3>Glama Rated-A MCP (v1.2.0)</h3><p><a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp"><code>ainestra-multimodal-mcp</code></a> demonstrates full MCP <code>2025-03-26</code> tool annotations and strict schemas (rated <strong>A</strong> for tool definitions on Glama &amp; merged in TensorBlock).</p></div>
+      <div class="card"><h3>Official Global MCP Registry (5 Live)</h3><p>5 active servers published on <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen"><code>registry.modelcontextprotocol.io</code></a> with SHA-256 <code>.mcpb</code> bundles: <code>ainestra-multimodal-mcp</code> (<a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp">Glama Rated A</a>), <code>prompt-cache-radar</code>, <code>mcp-tool-token-budget</code>, <code>hyperframes-ai-assets</code> &amp; <code>toonflow-media-bridge</code>.</p></div>
       <div class="card"><h3>Official Dify Marketplace</h3><p>Live plugin <a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra"><code>athrunchen/ainestra</code></a> brings multi-group routing, <code>Retry-After</code> retries, and <code>fallback_model</code> failover to Dify.</p></div>
       <div class="card"><h3>DeepChat Native Provider</h3><p>Merged upstream in <a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat</a> for zero-config desktop usage alongside Cline, Claude Code, and Codex CLI.</p></div>
     </div>
@@ -280,7 +280,7 @@ npx -y github:AthrunChen/multi-agent-gateway-starter demo</code></pre>
       <div class="card"><h3>1. 给 MCP Schema 设 CI 预算红线</h3><p>30 个未裁剪工具每轮就会静默吞掉约 ${sampleBudget.per_turn_tokens.toLocaleString()} 个输入 Token；按角色拆分最小工具集。</p></div>
       <div class="card"><h3>2. 推理与执行双层路由</h3><p>规划与复杂工具编排走 <code>claude-opus-5-6</code> / <code>claude-sonnet-5-6</code> / <code>gpt-6.3-astra</code> / <code>gemini-4-carbon</code>，高频提取与重试回退走 <code>deepseek-v4.1-flash</code> / <code>glm-5.3-flash</code> / <code>kimi-k2.7-code</code> / <code>qwen-3.8-max</code> / <code>minimax-m3</code>。</p></div>
       <div class="card"><h3>3. 自动化冒烟与降级演练</h3><p>在 CI 中用 <code>llm-gateway-smoke</code> 与 <code>agent-eval-matrix</code> 校验 JSON Schema 与 Tool Call 准确率。</p></div>
-      <div class="card"><h3>4. 零依赖跨生态与官方市场上架</h3><p>同一 Key 贯穿 Glama A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp">MCP v1.2.0</a>、<a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a>、<a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat 原生内置</a>、n8n 与 ComfyUI。</p></div>
+      <div class="card"><h3>4. 全球官方注册表与主流市场上架</h3><p>同一生态已正式上架 <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen">全球官方 MCP Registry（5 项在架）</a>、Glama A 级 <a href="https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp">MCP v1.3.0</a>、<a href="https://marketplace.dify.ai/plugins/athrunchen/ainestra">Dify 官方市场</a>、<a href="https://github.com/ThinkInAIXYZ/deepchat/pull/2793">DeepChat 原生内置</a>、n8n 与 ComfyUI。</p></div>
     </div>
 
     <h2>公开模型实时报价（共 ${sanitized.model_count} 款）</h2>
