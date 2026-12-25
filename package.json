@@ -1,0 +1,31 @@
+{
+  "name": "mcp-and-agent-gateway-field-guide",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Living bilingual MCP Server & Multi-Agent LLM Gateway Field Guide with GitHub Pages mirror: tool-schema token budgeting, protocol failover patterns, SDK templates, and live public model pricing.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "refresh": "node scripts/refresh.mjs",
+    "build": "node scripts/refresh.mjs --from-file data/public-pricing.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "llm-gateway",
+    "token-budget",
+    "langgraph",
+    "pydantic-ai",
+    "github-pages"
+  ],
+  "homepage": "https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AthrunChen/mcp-and-agent-gateway-field-guide.git"
+  }
+}

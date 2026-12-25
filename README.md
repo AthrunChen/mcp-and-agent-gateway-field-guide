@@ -1,0 +1,64 @@
+# MCP Server Token Budget & Multi-Agent LLM Gateway Field Guide
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Live Web Mirror](https://img.shields.io/badge/GitHub%20Pages-Live%20Field%20Guide-0f766e)](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/)
+
+> **Live Web Mirror (EN + ZH)**: [https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/)  
+> **中文实战版**：[docs/zh-guide.md](./docs/zh-guide.md) · [中文在线镜像页](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/zh/)
+
+An open-source, daily-refreshed engineering field guide for keeping **Model Context Protocol (MCP)** tool-schema overhead under control, verifying multi-protocol LLM gateways in CI, and wiring automatic multi-model failover across **OpenAI Agents SDK, LangGraph, Pydantic AI, Vercel AI SDK, Claude Code, n8n, and ComfyUI** via [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide).
+
+---
+
+## Live Public Agent & Tool-Calling Model Pricing
+
+<!-- LIVE_PRICING_START -->
+
+> Public catalog updated: `2026-12-24T16:06:46.922126754Z` (from unauthenticated `https://api.ainestracloud.com/api/v1/pricing/public`, 8 models).
+
+| Agent & Tool-Calling Model | Vendor | Protocol | Gateway Public (CNY/1M In/Out/Cache) | Savings |
+| --- | --- | --- | :---: | :---: |
+| `claude-fable-5` | Anthropic | Anthropic / OpenAI | ¥14 / ¥70 / ¥1.4 | **80.6%** |
+| `claude-opus-4-8` | Anthropic | Anthropic / OpenAI | ¥2 / ¥10 / ¥0.2 | **94.4%** |
+| `deepseek-v4-pro` | OpenAI | OpenAI Chat & Responses | ¥0.26 / ¥0.79 / ¥0.01 | **97.2%** |
+| `glm-5.2` | OpenAI | OpenAI Chat & Responses | ¥0.27 / ¥0.86 / ¥0.05 | **97.3%** |
+| `gpt-5.6-luna` | OpenAI | OpenAI Chat & Responses | ¥0.04 / ¥0.24 / ¥0 | **97.2%** |
+| `gpt-5.6-sol` | OpenAI | OpenAI Chat & Responses | ¥0.5 / ¥3 / ¥0.05 | **98.6%** |
+| `gpt-5.6-terra` | OpenAI | OpenAI Chat & Responses | ¥0.2 / ¥1.2 / ¥0.02 | **98.6%** |
+| `kimi-k3` | OpenAI | OpenAI Chat & Responses | ¥0.54 / ¥2.7 / ¥0.05 | **97.5%** |
+
+<!-- LIVE_PRICING_END -->
+
+---
+
+## MCP Tool-Schema Token Budget Guardrails
+
+Every active MCP tool injects its JSON Schema into every single LLM turn:
+- **30 tools × 350 tokens/tool = 10,500 tokens/turn** (`420,000` input tokens over a 40-turn session before user code or file diffs are even counted!).
+- **Recommended CI gate**: run `npx -y github:AthrunChen/mcp-tool-token-budget demo` and enforce a `< 4,500 tokens/turn` ceiling for coding assistants and `< 3,000 tokens/turn` for ops/n8n agents.
+
+---
+
+## Multi-Agent SDK Failover & Routing Quickstarts
+
+```bash
+# 1. Audit MCP tool schema token footprint
+npx -y github:AthrunChen/mcp-tool-token-budget demo
+
+# 2. Scaffold LangGraph, Pydantic AI, OpenAI Agents & Vercel AI SDK with 429/5xx failover
+npx -y github:AthrunChen/multi-agent-gateway-starter demo
+
+# 3. Verify 7-lane gateway conformance (Chat, Responses, Anthropic, Images, Failover)
+npx -y github:AthrunChen/llm-gateway-smoke demo
+
+# 4. Run zero-dep multimodal MCP server (indexed on TensorBlock MCP Index)
+npx -y github:AthrunChen/ainestra-multimodal-mcp
+```
+
+---
+
+## Sister Flagship Handbooks (`github.io` Mirrors)
+
+- **[ai-api-pricing-and-coding-agent-handbook](https://github.com/AthrunChen/ai-api-pricing-and-coding-agent-handbook)** ([Live Site](https://athrunchen.github.io/ai-api-pricing-and-coding-agent-handbook/)) — Live pricing benchmarks, interactive calculator & Coding Agent troubleshooting
+- **[multimodal-ai-workflow-playbook](https://github.com/AthrunChen/multimodal-ai-workflow-playbook)** ([Live Site](https://athrunchen.github.io/multimodal-ai-workflow-playbook/)) — Image, Async Video, Music & 3D workflow architecture
+- **[comfyui-ainestra-nodes](https://github.com/AthrunChen/comfyui-ainestra-nodes)** · **[n8n-nodes-ainestra](https://github.com/AthrunChen/n8n-nodes-ainestra)** · **[Official SDK Docs](https://docs.ainestracloud.com/clients/ide-sdk/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide)**
