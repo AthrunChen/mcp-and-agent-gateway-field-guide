@@ -126,6 +126,7 @@ function pageHtml({ title, description, canonical, lang = "en", jsonLd, bodyHtml
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
+  <link rel="alternate" type="text/markdown" title="LLMs.txt" href="${prefix}/llms.txt">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
@@ -378,7 +379,32 @@ const { text } = await generateText({
   fs.writeFileSync(path.join(outDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
   fs.writeFileSync(
     path.join(outDir, "llms.txt"),
-    `# MCP & Agent Gateway Field Guide\n\n> Open-source bilingual guide for MCP tool-schema token budgeting, multi-agent SDK routing, and live public LLM pricing.\n\n## Pages\n- [English Guide](${SITE_URL}/)\n- [Chinese Guide](${SITE_URL}/zh/)\n- [MCP Token Budget](${SITE_URL}/mcp-budget/)\n- [Agent SDK Routing](${SITE_URL}/agent-routing/)\n- [GitHub Repo](${REPO_URL})\n- [Ainestra Cloud](${AINESTRA_HOME})\n`
+    [
+      "# MCP & Agent Gateway Field Guide",
+      "",
+      "> Open-source bilingual guide for MCP tool-schema token budgeting, multi-agent SDK routing (OpenAI Agents SDK, LangGraph, Pydantic AI, Vercel AI SDK, Anthropic SDK), and live public LLM pricing.",
+      "",
+      "## Field Guide Pages",
+      `- [English Guide](${SITE_URL}/)`,
+      `- [Chinese Guide](${SITE_URL}/zh/)`,
+      `- [MCP Token Budget](${SITE_URL}/mcp-budget/)`,
+      `- [Agent SDK Routing](${SITE_URL}/agent-routing/)`,
+      `- [GitHub Repo](${REPO_URL})`,
+      "",
+      "## Canonical Ainestra Cloud Discovery Stack",
+      `- [Official LLMs.txt](https://ainestracloud.com/llms.txt)`,
+      `- [Full 31-Doc Knowledge Base (Single Markdown)](https://docs.ainestracloud.com/llms-full.txt)`,
+      `- [Autonomous Agent Setup Guide](https://ainestracloud.com/agents.md)`,
+      `- [MCP Server Discovery Manifest (JSON)](https://ainestracloud.com/.well-known/mcp.json) — \`npx -y github:AthrunChen/ainestra-multimodal-mcp\``,
+      `- [Agent Card (JSON)](https://ainestracloud.com/.well-known/agent-card.json)`,
+      `- [Ainestra Cloud](${AINESTRA_HOME})`,
+      `- [Get API Key](https://api.ainestracloud.com/home?utm_source=github&utm_medium=oss&utm_campaign=mcp-field-guide-llms)`,
+      "",
+      "## Sibling Playbooks",
+      "- [AI API Pricing & Coding Agent Handbook](https://athrunchen.github.io/ai-api-pricing-and-coding-agent-handbook/)",
+      "- [Multimodal AI Workflow Playbook](https://athrunchen.github.io/multimodal-ai-workflow-playbook/)",
+      "",
+    ].join("\n")
   );
   fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
 }
