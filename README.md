@@ -61,7 +61,9 @@ npx -y github:AthrunChen/multi-agent-gateway-starter demo
 # 3. Verify 7-lane gateway conformance (Chat, Responses, Anthropic, Images, Failover)
 npx -y github:AthrunChen/llm-gateway-smoke demo
 
-# 4. Run zero-dep multimodal MCP server (v1.2.0, Glama Rated A & TensorBlock MCP Index)
+# 4. Run zero-dep multimodal MCP server (v1.3.0: Official MCP Registry, Glama A, Multi-Arch GHCR Docker)
+docker run --rm -i -e AINESTRA_API_KEY="sk-your-key" ghcr.io/athrunchen/ainestra-multimodal-mcp:latest
+# Or run via npx directly from GitHub:
 npx -y github:AthrunChen/ainestra-multimodal-mcp
 ```
 
@@ -69,9 +71,9 @@ npx -y github:AthrunChen/ainestra-multimodal-mcp
 
 ## Live Official Ecosystem Integrations
 
-- **[Official Global MCP Registry (5 Live Active Servers)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen)**: Published with MCP `2025-03-26` tool annotations, strict schemas & SHA-256 `.mcpb` bundles (`ainestra-multimodal-mcp v1.3.0` [Glama Rated A](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp), `prompt-cache-radar`, `mcp-tool-token-budget`, `hyperframes-ai-assets`, `toonflow-media-bridge`).
+- **[Official Global MCP Registry (5 Live Active Servers)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + 5/5 Multi-Arch GHCR Docker Images**: Published with MCP `2025-03-26` tool annotations, strict schemas, SHA-256 `.mcpb` bundles, **5/5 Glama listings**, and public `linux/amd64` + `linux/arm64` containers (`ghcr.io/athrunchen/{ainestra-multimodal-mcp,prompt-cache-radar,mcp-tool-token-budget,hyperframes-ai-assets,toonflow-media-bridge}:latest`).
 - **[Official Dify Plugin Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**: Live plugin `athrunchen/ainestra` with multi-group `route_slug/model` routing, `Retry-After` retries & `fallback_model` failover.
-- **[DeepChat Desktop Client](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)**: Native built-in Ainestra Cloud provider merged upstream.
+- **[DeepChat Desktop Client](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)** & **Curated Directories (7 Official Merges)**: Native DeepChat provider + live entries on [TensorBlock MCP Index](https://github.com/TensorBlock/awesome-mcp-servers/pull/12232), [Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/) (`#1859`/`#1864`/`#1869`), and [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets) (`#137`).
 
 ---
 

@@ -31,6 +31,6 @@
 1. **按仓库裁剪 MCP 工具集**：编码会话控制活跃工具数在 8–15 个（每轮 Schema 开销 `< 4,500 tokens`），避免无关工具每轮重复消耗上下文。
 2. **双层前沿路由降本**：架构规划与复杂 Tool Calling 使用 `claude-opus-5-6` / `claude-sonnet-5-6` / `gpt-6.3-astra` / `gemini-4-carbon`，高频提取与容错降级走 `deepseek-v4.1-flash` / `gemini-3.8-flash` / `glm-5.3-flash` / `kimi-k2.7-code` / `qwen-3.8-max` / `minimax-m3`。
 3. **CI 自动化冒烟与模板复用**：配合 `npx -y github:AthrunChen/llm-gateway-smoke` 与 `npx -y github:AthrunChen/multi-agent-gateway-starter` 一键验证多协议连通性与主备切换。
-4. **已上架官方生态参考实现**：
-   - [全球官方 MCP Registry（5 项在架 `active` 服务）](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) 与 [Glama A 级 `ainestra-multimodal-mcp v1.3.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)（全部升级 MCP `2025-03-26` 工具注解 + `.mcpb` 扩展包）；
-   - [Dify 官方插件市场 `athrunchen/ainestra`](https://marketplace.dify.ai/plugins/athrunchen/ainestra)（已正式上架）与 [DeepChat 原生内置供应商](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)（已合入）。
+4. **已上架官方生态与多架构容器参考实现（7 项官方合入）**：
+   - [全球官方 MCP Registry（5 项在架 `active` 服务）](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + **5/5 多架构（`amd64 + arm64`）公开 GHCR Docker 镜像**（支持一行 `docker run --rm -i ghcr.io/athrunchen/<repo>:latest` 直跑）与 [Glama A 级 `ainestra-multimodal-mcp v1.3.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)；
+   - [Dify 官方插件市场 `athrunchen/ainestra`](https://marketplace.dify.ai/plugins/athrunchen/ainestra)、[DeepChat 原生内置供应商](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)、[Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/) 与 [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets)。
