@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "measured_at_utc": "2026-12-26T10:45:22.548Z",
+  "catalog_updated_at": "2026-12-26T07:46:46.902388287Z",
+  "official_mcp_registry_active_servers": 5,
+  "methodology": {
+    "discovery_probes": "Zero-credential HTTPS probes (2 samples each) verifying /.well-known/mcp.json, agent-card.json, agent-skills/index.json, llms.txt, docs/llms-full.txt, gateway /health, public pricing, and live active listings on registry.modelcontextprotocol.io.",
+    "mcp_schema_budget_workload": "Deterministic cost of 40 active MCP tool schemas (14,000 tokens/turn = 56M schema input tokens across 100 forty-turn sessions) comparing 0% cache hit vs 80% prompt-cache hit rates."
+  },
+  "discovery_probes": [
+    {
+      "id": "well_known_mcp",
+      "lane": "MCP Discovery Manifest",
+      "method": "GET",
+      "endpoint": "https://ainestracloud.com/.well-known/mcp.json",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 823,
+      "note": "Canonical /.well-known/mcp.json server discovery metadata"
+    },
+    {
+      "id": "well_known_agent_card",
+      "lane": "A2A Agent Card",
+      "method": "GET",
+      "endpoint": "https://ainestracloud.com/.well-known/agent-card.json",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 331,
+      "note": "Machine-readable agent capability card for autonomous clients"
+    },
+    {
+      "id": "well_known_agent_skills",
+      "lane": "Agent Skills Index",
+      "method": "GET",
+      "endpoint": "https://ainestracloud.com/.well-known/agent-skills/index.json",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 321,
+      "note": "Structured index of installable agent skills"
+    },
+    {
+      "id": "canonical_llms_txt",
+      "lane": "Marketing llms.txt",
+      "method": "GET",
+      "endpoint": "https://ainestracloud.com/llms.txt",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 325,
+      "note": "Curated markdown index for AI search & agent crawlers"
+    },
+    {
+      "id": "docs_llms_full",
+      "lane": "Full Docs Markdown",
+      "method": "GET",
+      "endpoint": "https://docs.ainestracloud.com/llms-full.txt",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 1207,
+      "note": "Single-file full API & SDK knowledge base for RAG / agents"
+    },
+    {
+      "id": "gateway_health",
+      "lane": "Gateway Edge Health",
+      "method": "GET",
+      "endpoint": "https://api.ainestracloud.com/health",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 1167,
+      "note": "Public unauthenticated edge availability probe"
+    },
+    {
+      "id": "public_pricing",
+      "lane": "Public Pricing JSON",
+      "method": "GET",
+      "endpoint": "https://api.ainestracloud.com/api/v1/pricing/public",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 372,
+      "note": "Zero-auth public model pricing benchmark feed"
+    },
+    {
+      "id": "official_mcp_registry",
+      "lane": "Official MCP Registry",
+      "method": "GET",
+      "endpoint": "https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen",
+      "expected_status": 200,
+      "observed_status": 200,
+      "pass": true,
+      "median_ms": 942,
+      "note": "Live active listing verification on registry.modelcontextprotocol.io"
+    }
+  ],
+  "mcp_budget_cost_matrix": [
+    {
+      "model": "claude-fable-5",
+      "provider": "Anthropic",
+      "platform": "anthropic",
+      "schema_tokens_per_turn": 14000,
+      "tokens_per_100_sessions_m": 56,
+      "cost_no_cache_cny": 784,
+      "cost_80pct_cache_cny": 219.52,
+      "cache_savings_percent": 72
+    },
+    {
+      "model": "claude-opus-4-8",
+      "provider": "Anthropic",
+      "platform": "anthropic",
+      "schema_tokens_per_turn": 14000,
+      "tokens_per_100_sessions_m": 56,
+      "cost_no_cache_cny": 112,
+      "cost_80pct_cache_cny": 31.36,
+      "cache_savings_percent": 72
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "provider": "OpenAI",
+      "platform": "openai",
+      "schema_tokens_per_turn": 14000,
+      "tokens_per_100_sessions_m": 56,
+      "cost_no_cache_cny": 14.56,
+      "cost_80pct_cache_cny": 3.36,
+      "cache_savings_percent": 76.92
+    },
+    {
+      "model": "glm-5.2",
+      "provider": "OpenAI",
+      "platform": "openai",
+      "schema_tokens_per_turn": 14000,
+      "tokens_per_100_sessions_m": 56,
+      "cost_no_cache_cny": 15.12,
+      "cost_80pct_cache_cny": 5.264,
+      "cache_savings_percent": 65.19
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "provider": "OpenAI",
+      "platform": "openai",
+      "schema_tokens_per_turn": 14000,
+      "tokens_per_100_sessions_m": 56,
+      "cost_no_cache_cny": 2.24,
+      "cost_80pct_cache_cny": 0.448,
+      "cache_savings_percent": 80
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "provider": "OpenAI",
+      "platform": "openai",
+      "schema_tokens_per_turn": 14000,
+      "tokens_per_100_sessions_m": 56,
+      "cost_no_cache_cny": 28,
+      "cost_80pct_cache_cny": 7.84,
+      "cache_savings_percent": 72
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "provider": "OpenAI",
+      "platform": "openai",
+      "schema_tokens_per_turn": 14000,
+      "tokens_per_100_sessions_m": 56,
+      "cost_no_cache_cny": 11.2,
+      "cost_80pct_cache_cny": 3.136,
+      "cache_savings_percent": 72
+    },
+    {
+      "model": "kimi-k3",
+      "provider": "OpenAI",
+      "platform": "openai",
+      "schema_tokens_per_turn": 14000,
+      "tokens_per_100_sessions_m": 56,
+      "cost_no_cache_cny": 30.24,
+      "cost_80pct_cache_cny": 8.288,
+      "cache_savings_percent": 72.59
+    }
+  ]
+}

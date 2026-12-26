@@ -1,12 +1,36 @@
-# MCP Server Token Budget & Multi-Agent LLM Gateway Field Guide
+# MCP Discovery Stack, Tool-Schema Token Budget & Multi-Agent Gateway Benchmarks
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Live Web Mirror](https://img.shields.io/badge/GitHub%20Pages-Live%20Field%20Guide-0f766e)](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/)
+[![Live Benchmarks](https://img.shields.io/badge/GitHub%20Pages-Live%20Benchmarks-0f766e)](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/)
 
-> **Live Web Mirror (EN + ZH)**: [https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/)  
+> **Live Benchmark Site (EN + ZH)**: [https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/)  
+> **Machine-Readable Dataset (JSON)**: [https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json)  
 > **中文实战版**：[docs/zh-guide.md](./docs/zh-guide.md) · [中文在线镜像页](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/zh/)
 
-An open-source, daily-refreshed engineering field guide for keeping **Model Context Protocol (MCP)** tool-schema overhead under control, verifying multi-protocol LLM gateways in CI, and wiring automatic multi-model failover across **OpenAI Agents SDK, LangGraph, Pydantic AI, Vercel AI SDK, Claude Code, n8n, and ComfyUI** using 2026-12 frontier models (**Claude 5.6, GPT-6.3/6.2, Gemini 4/3.8, DeepSeek V4.1, GLM 5.3, Kimi K3/K2.7-Code, Qwen 3.8 Max, MiniMax M3**) via [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide).
+An open-source, reproducible benchmark site and engineering field guide for verifying **Model Context Protocol (MCP) & A2A discovery stacks**, auditing 40-turn **MCP tool-schema token & prompt-cache costs**, and wiring automatic multi-model failover across **OpenAI Agents SDK, LangGraph, Pydantic AI, Vercel AI SDK, Claude Code, Dify, n8n, and ComfyUI** using 2026-12 frontier models (**Claude 5.6, GPT-6.3/6.2, Gemini 4/3.8, DeepSeek V4.1, GLM 5.3, Kimi K3/K2.7-Code, Qwen 3.8 Max, MiniMax M3**) via [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide).
+
+---
+
+## Live MCP Discovery Stack & Global Registry Benchmark
+
+Reproduce anytime with zero credentials via `npm run benchmark`:
+
+<!-- LIVE_BENCHMARKS_START -->
+
+> Last measured (UTC): `2026-12-26T10:45:22.548Z` | Discovery probes: **8/8 PASS** | Official MCP Registry verified active: **5 servers** | Full interactive benchmark page: [Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/) (JSON: [live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json))
+
+| Discovery & Gateway Probe | Endpoint | Status | Median Latency | Result |
+| --- | --- | :---: | :---: | :---: |
+| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 823 ms | PASS |
+| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 331 ms | PASS |
+| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 321 ms | PASS |
+| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 325 ms | PASS |
+| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 1207 ms | PASS |
+| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 1167 ms | PASS |
+| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 372 ms | PASS |
+| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 942 ms | PASS |
+
+<!-- LIVE_BENCHMARKS_END -->
 
 ---
 
@@ -24,7 +48,7 @@ An open-source, daily-refreshed engineering field guide for keeping **Model Cont
 
 <!-- LIVE_PRICING_START -->
 
-> Public catalog updated: `2026-12-24T16:06:46.922126754Z` (from unauthenticated `https://api.ainestracloud.com/api/v1/pricing/public`, 8 models).
+> Public catalog updated: `2026-12-26T07:46:46.902388287Z` (from unauthenticated `https://api.ainestracloud.com/api/v1/pricing/public`, 8 models).
 
 | Agent & Tool-Calling Model | Vendor | Protocol | Gateway Public (CNY/1M In/Out/Cache) | Savings |
 | --- | --- | --- | :---: | :---: |
@@ -44,41 +68,39 @@ An open-source, daily-refreshed engineering field guide for keeping **Model Cont
 ## MCP Tool-Schema Token Budget Guardrails
 
 Every active MCP tool injects its JSON Schema into every single LLM turn:
-- **30 tools × 350 tokens/tool = 10,500 tokens/turn** (`420,000` input tokens over a 40-turn session before user code or file diffs are even counted!).
-- **Recommended CI gate**: run `npx -y github:AthrunChen/mcp-tool-token-budget demo` and enforce a `< 4,500 tokens/turn` ceiling for coding assistants and `< 3,000 tokens/turn` for ops/n8n agents.
+- **40 active tools × 350 tokens/tool = 14,000 tokens/turn** (`56,000,000` input tokens per 100 forty-turn sessions before user code or file diffs are even counted!).
+- **Recommended CI gate**: run `npx -y github:AthrunChen/mcp-tool-token-budget demo` and enforce a `< 4,500 tokens/turn` ceiling for coding assistants and `< 3,000 tokens/turn` for ops/n8n agents, paired with 80%+ prompt-cache hit rates.
 
 ---
 
-## Multi-Agent SDK Failover & Routing Quickstarts
+## Reproduce Benchmarks & Multi-Agent Diagnostics
 
 ```bash
-# 1. Audit MCP tool schema token footprint
+# 1. Reproduce 8-endpoint MCP discovery + 40-turn schema cache cost benchmarks (zero API key)
+npm run benchmark && npm run build && npm test
+
+# 2. Audit MCP tool schema token footprint
 npx -y github:AthrunChen/mcp-tool-token-budget demo
 
-# 2. Scaffold LangGraph, Pydantic AI, OpenAI Agents & Vercel AI SDK with 429/5xx failover
+# 3. Scaffold LangGraph, Pydantic AI, OpenAI Agents & Vercel AI SDK with 429/5xx failover
 npx -y github:AthrunChen/multi-agent-gateway-starter demo
-
-# 3. Verify 7-lane gateway conformance (Chat, Responses, Anthropic, Images, Failover)
-npx -y github:AthrunChen/llm-gateway-smoke demo
 
 # 4. Run zero-dep multimodal MCP server (v1.3.0: Official MCP Registry, Glama A, Multi-Arch GHCR Docker)
 docker run --rm -i -e AINESTRA_API_KEY="sk-your-key" ghcr.io/athrunchen/ainestra-multimodal-mcp:latest
-# Or run via npx directly from GitHub:
-npx -y github:AthrunChen/ainestra-multimodal-mcp
 ```
 
 ---
 
-## Live Official Ecosystem Integrations
+## Live Official Ecosystem Integrations (11 Official Upstream Merges)
 
 - **[Official Global MCP Registry (5 Live Active Servers)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + 5/5 Multi-Arch GHCR Docker Images**: Published with MCP `2025-03-26` tool annotations, strict schemas, SHA-256 `.mcpb` bundles, **5/5 Glama listings**, and public `linux/amd64` + `linux/arm64` containers (`ghcr.io/athrunchen/{ainestra-multimodal-mcp,prompt-cache-radar,mcp-tool-token-budget,hyperframes-ai-assets,toonflow-media-bridge}:latest`).
-- **[Official Dify Plugin Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**: Live plugin `athrunchen/ainestra` with multi-group `route_slug/model` routing, `Retry-After` retries & `fallback_model` failover.
-- **[DeepChat Desktop Client](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)** & **Curated Directories (7 Official Merges)**: Native DeepChat provider + live entries on [TensorBlock MCP Index](https://github.com/TensorBlock/awesome-mcp-servers/pull/12232), [Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/) (`#1859`/`#1864`/`#1869`), and [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets) (`#137`).
+- **[Official Dify Plugin Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra)**: Live plugin `athrunchen/ainestra` with multi-group `route_slug/model` routing, `Retry-After` retries, `fallback_model` failover & 1-click importable DSL workflows.
+- **[DeepChat Desktop Client](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)** & **Curated Directories (11 Official Merges)**: Native DeepChat provider + 4 live entries on TensorBlock MCP Index + 4 live entries on [Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/) + [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets).
 
 ---
 
-## Sister Flagship Handbooks (`github.io` Mirrors)
+## Sister Live Benchmark Sites (`github.io` Triad)
 
-- **[ai-api-pricing-and-coding-agent-handbook](https://github.com/AthrunChen/ai-api-pricing-and-coding-agent-handbook)** ([Live Site](https://athrunchen.github.io/ai-api-pricing-and-coding-agent-handbook/)) — Live pricing benchmarks, interactive calculator & Coding Agent troubleshooting
-- **[multimodal-ai-workflow-playbook](https://github.com/AthrunChen/multimodal-ai-workflow-playbook)** ([Live Site](https://athrunchen.github.io/multimodal-ai-workflow-playbook/)) — Image, Async Video, Music & 3D workflow architecture
-- **[comfyui-ainestra-nodes](https://github.com/AthrunChen/comfyui-ainestra-nodes)** · **[n8n-nodes-ainestra](https://github.com/AthrunChen/n8n-nodes-ainestra)** · **[Official SDK Docs](https://docs.ainestracloud.com/clients/ide-sdk/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide)**
+- **[ai-api-pricing-and-coding-agent-handbook v2.0](https://athrunchen.github.io/ai-api-pricing-and-coding-agent-handbook/benchmarks/)** — Live 10-route protocol passthrough, 0%→90% prompt-cache hit & cost benchmarks
+- **[multimodal-ai-workflow-playbook v2.0](https://athrunchen.github.io/multimodal-ai-workflow-playbook/benchmarks/)** — Live 7-route Image, Video, Music & 3D benchmarks + 10-episode short-drama cost curves
+- **[comfyui-ainestra-nodes v1.1](https://github.com/AthrunChen/comfyui-ainestra-nodes)** · **[n8n-nodes-ainestra](https://github.com/AthrunChen/n8n-nodes-ainestra)** · **[Official SDK Docs](https://docs.ainestracloud.com/clients/ide-sdk/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide)**
