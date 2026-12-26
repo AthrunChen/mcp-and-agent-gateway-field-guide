@@ -12,18 +12,18 @@
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> 最近实测时间（UTC）：`2026-12-26T10:45:22.548Z`｜探活结果：**8/8 PASS**｜全球官方 MCP Registry 实测在架：**5 个 active 服务**｜完整交互基准页：[Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/)（JSON：[live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json)）
+> 最近实测时间（UTC）：`2026-12-26T22:39:47.724Z`｜探活结果：**8/8 PASS**｜全球官方 MCP Registry 实测在架：**5 个 active 服务**｜完整交互基准页：[Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/)（JSON：[live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json)）
 
 | 发现栈 / 协议探针 | 端点 | 实测状态 | 中位延迟 | 结果 |
 | --- | --- | :---: | :---: | :---: |
-| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 823 ms | PASS |
-| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 331 ms | PASS |
-| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 321 ms | PASS |
-| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 325 ms | PASS |
-| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 1207 ms | PASS |
-| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 1167 ms | PASS |
-| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 372 ms | PASS |
-| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 942 ms | PASS |
+| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 579 ms | PASS |
+| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 378 ms | PASS |
+| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 259 ms | PASS |
+| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 272 ms | PASS |
+| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 951 ms | PASS |
+| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 998 ms | PASS |
+| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 306 ms | PASS |
+| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 616 ms | PASS |
 
 <!-- LIVE_BENCHMARKS_END -->
 
@@ -33,12 +33,12 @@
 
 <!-- LIVE_PRICING_START -->
 
-> 公开目录更新时间：`2026-12-26T07:46:46.902388287Z`（数据来自无鉴权接口 `https://api.ainestracloud.com/api/v1/pricing/public`，共 8 款模型）。
+> 公开目录更新时间：`2026-12-26T07:56:05.931925447Z`（数据来自无鉴权接口 `https://api.ainestracloud.com/api/v1/pricing/public`，共 8 款模型）。
 
 | Agent / 工具调用模型 | 厂商 | 协议 | 公开网关价 (CNY/1M 进/出/缓读) | 相对官价节省 |
 | --- | --- | --- | :---: | :---: |
-| `claude-fable-5` | Anthropic | Anthropic / OpenAI | ¥14 / ¥70 / ¥1.4 | **80.6%** |
-| `claude-opus-4-8` | Anthropic | Anthropic / OpenAI | ¥2 / ¥10 / ¥0.2 | **94.4%** |
+| `claude-fable-5` | Anthropic | Anthropic /v1/messages | ¥14 / ¥70 / ¥1.4 | **80.6%** |
+| `claude-opus-4-8` | Anthropic | Anthropic /v1/messages | ¥2 / ¥10 / ¥0.2 | **94.4%** |
 | `deepseek-v4-pro` | OpenAI | OpenAI Chat & Responses | ¥0.26 / ¥0.79 / ¥0.01 | **97.2%** |
 | `glm-5.2` | OpenAI | OpenAI Chat & Responses | ¥0.27 / ¥0.86 / ¥0.05 | **97.3%** |
 | `gpt-5.6-luna` | OpenAI | OpenAI Chat & Responses | ¥0.04 / ¥0.24 / ¥0 | **97.2%** |
@@ -55,6 +55,6 @@
 1. **按仓库裁剪 MCP 工具集**：编码会话控制活跃工具数在 8–15 个（每轮 Schema 开销 `< 4,500 tokens`）；40 个未裁剪工具在 100 场 40 轮会话下就会产生 `56M` Schema 输入 Token，开启 80% 提示词缓存可立省大幅输入成本。
 2. **双层前沿路由降本**：架构规划与复杂 Tool Calling 使用 `claude-opus-5-6` / `claude-sonnet-5-6` / `gpt-6.3-astra` / `gemini-4-carbon`，高频提取与容错降级走 `deepseek-v4.1-flash` / `gemini-3.8-flash` / `glm-5.3-flash` / `kimi-k2.7-code` / `qwen-3.8-max` / `minimax-m3`。
 3. **CI 自动化冒烟与模板复用**：配合 `npx -y github:AthrunChen/llm-gateway-smoke` 与 `npx -y github:AthrunChen/multi-agent-gateway-starter` 一键验证多协议连通性与主备切换。
-4. **已上架官方生态与多架构容器参考实现（11 项官方合入）**：
-   - [全球官方 MCP Registry（5 项在架 `active` 服务）](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + **5/5 多架构（`amd64 + arm64`）公开 GHCR Docker 镜像**与 [Glama A 级 `ainestra-multimodal-mcp v1.3.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)；
-   - [Dify 官方插件市场 `athrunchen/ainestra`](https://marketplace.dify.ai/plugins/athrunchen/ainestra)、[ComfyUI v1.1.0](https://github.com/AthrunChen/comfyui-ainestra-nodes)、[DeepChat 原生内置供应商](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)、TensorBlock MCP Index 与 [Awesome MCP/Skills 目录](https://sagargupta.online/awesome-mcp-servers/)。
+4. **已上架官方生态与多架构容器参考实现（16 项官方合入）**：
+   - [全球官方 MCP Registry（5 项在架 `active` 服务）](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + [ToolSDK MCP Registry（#2480/#2489 已合入）](https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2480) + **5/5 多架构公开 GHCR Docker 镜像**与 [Glama A 级 `ainestra-multimodal-mcp v1.4.0`](https://glama.ai/mcp/servers/AthrunChen/ainestra-multimodal-mcp)；
+   - 已合入 [Claw Code（194K★）](https://github.com/ultraworkers/claw-code/pull/4120)、[Fabric（45K★）](https://github.com/danielmiessler/Fabric/pull/2497)、[阿里魔搭 FunClip（6.7K★）](https://github.com/modelscope/FunClip/pull/281)、[Dify 官方插件市场 `athrunchen/ainestra`](https://marketplace.dify.ai/plugins/athrunchen/ainestra) 与 [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2793)，并配套 [ComfyUI `v1.1.1`](https://github.com/AthrunChen/comfyui-ainestra-nodes) / [n8n `v1.1.0`](https://github.com/AthrunChen/n8n-nodes-ainestra) 模板库。

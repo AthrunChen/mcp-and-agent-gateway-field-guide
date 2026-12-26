@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "measured_at_utc": "2026-12-26T10:45:22.548Z",
-  "catalog_updated_at": "2026-12-26T07:46:46.902388287Z",
+  "measured_at_utc": "2026-12-26T22:39:47.724Z",
+  "catalog_updated_at": "2026-12-26T07:56:05.931925447Z",
   "official_mcp_registry_active_servers": 5,
   "methodology": {
     "discovery_probes": "Zero-credential HTTPS probes (2 samples each) verifying /.well-known/mcp.json, agent-card.json, agent-skills/index.json, llms.txt, docs/llms-full.txt, gateway /health, public pricing, and live active listings on registry.modelcontextprotocol.io.",
@@ -16,7 +16,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 823,
+      "median_ms": 579,
       "note": "Canonical /.well-known/mcp.json server discovery metadata"
     },
     {
@@ -27,7 +27,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 331,
+      "median_ms": 378,
       "note": "Machine-readable agent capability card for autonomous clients"
     },
     {
@@ -38,7 +38,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 321,
+      "median_ms": 259,
       "note": "Structured index of installable agent skills"
     },
     {
@@ -49,7 +49,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 325,
+      "median_ms": 272,
       "note": "Curated markdown index for AI search & agent crawlers"
     },
     {
@@ -60,7 +60,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 1207,
+      "median_ms": 951,
       "note": "Single-file full API & SDK knowledge base for RAG / agents"
     },
     {
@@ -71,7 +71,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 1167,
+      "median_ms": 998,
       "note": "Public unauthenticated edge availability probe"
     },
     {
@@ -82,7 +82,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 372,
+      "median_ms": 306,
       "note": "Zero-auth public model pricing benchmark feed"
     },
     {
@@ -93,7 +93,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 942,
+      "median_ms": 616,
       "note": "Live active listing verification on registry.modelcontextprotocol.io"
     }
   ],
