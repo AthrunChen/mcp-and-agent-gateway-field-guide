@@ -12,18 +12,18 @@
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> 最近实测时间（UTC）：`2026-12-27T10:42:08.533Z`｜探活结果：**8/8 PASS**｜全球官方 MCP Registry 实测在架：**5 个 active 服务**｜完整交互基准页：[Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/)（JSON：[live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json)）
+> 最近实测时间（UTC）：`2026-12-27T17:38:47.736Z`｜探活结果：**8/8 PASS**｜全球官方 MCP Registry 实测在架：**5 个 active 服务**｜完整交互基准页：[Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/)（JSON：[live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json)）
 
 | 发现栈 / 协议探针 | 端点 | 实测状态 | 中位延迟 | 结果 |
 | --- | --- | :---: | :---: | :---: |
-| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 685 ms | PASS |
-| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 293 ms | PASS |
-| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 271 ms | PASS |
-| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 276 ms | PASS |
-| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 864 ms | PASS |
-| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 959 ms | PASS |
-| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 340 ms | PASS |
-| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 618 ms | PASS |
+| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 587 ms | PASS |
+| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 270 ms | PASS |
+| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 284 ms | PASS |
+| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 262 ms | PASS |
+| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 920 ms | PASS |
+| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 1014 ms | PASS |
+| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 343 ms | PASS |
+| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 760 ms | PASS |
 
 <!-- LIVE_BENCHMARKS_END -->
 

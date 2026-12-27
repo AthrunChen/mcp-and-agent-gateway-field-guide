@@ -17,18 +17,18 @@ Reproduce anytime with zero credentials via `npm run benchmark`:
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> Last measured (UTC): `2026-12-27T10:42:08.533Z` | Discovery probes: **8/8 PASS** | Official MCP Registry verified active: **5 servers** | Full interactive benchmark page: [Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/) (JSON: [live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json))
+> Last measured (UTC): `2026-12-27T17:38:47.736Z` | Discovery probes: **8/8 PASS** | Official MCP Registry verified active: **5 servers** | Full interactive benchmark page: [Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/) (JSON: [live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json))
 
 | Discovery & Gateway Probe | Endpoint | Status | Median Latency | Result |
 | --- | --- | :---: | :---: | :---: |
-| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 685 ms | PASS |
-| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 293 ms | PASS |
-| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 271 ms | PASS |
-| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 276 ms | PASS |
-| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 864 ms | PASS |
-| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 959 ms | PASS |
-| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 340 ms | PASS |
-| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 618 ms | PASS |
+| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 587 ms | PASS |
+| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 270 ms | PASS |
+| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 284 ms | PASS |
+| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 262 ms | PASS |
+| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 920 ms | PASS |
+| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 1014 ms | PASS |
+| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 343 ms | PASS |
+| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 760 ms | PASS |
 
 <!-- LIVE_BENCHMARKS_END -->
 
