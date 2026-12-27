@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "measured_at_utc": "2026-12-26T22:39:47.724Z",
+  "measured_at_utc": "2026-12-27T05:40:26.820Z",
   "catalog_updated_at": "2026-12-26T07:56:05.931925447Z",
   "official_mcp_registry_active_servers": 5,
   "methodology": {
@@ -16,7 +16,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 579,
+      "median_ms": 744,
       "note": "Canonical /.well-known/mcp.json server discovery metadata"
     },
     {
@@ -27,7 +27,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 378,
+      "median_ms": 398,
       "note": "Machine-readable agent capability card for autonomous clients"
     },
     {
@@ -38,7 +38,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 259,
+      "median_ms": 330,
       "note": "Structured index of installable agent skills"
     },
     {
@@ -49,7 +49,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 272,
+      "median_ms": 357,
       "note": "Curated markdown index for AI search & agent crawlers"
     },
     {
@@ -60,7 +60,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 951,
+      "median_ms": 1061,
       "note": "Single-file full API & SDK knowledge base for RAG / agents"
     },
     {
@@ -71,7 +71,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 998,
+      "median_ms": 1138,
       "note": "Public unauthenticated edge availability probe"
     },
     {
@@ -82,7 +82,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 306,
+      "median_ms": 367,
       "note": "Zero-auth public model pricing benchmark feed"
     },
     {
@@ -93,7 +93,7 @@
       "expected_status": 200,
       "observed_status": 200,
       "pass": true,
-      "median_ms": 616,
+      "median_ms": 820,
       "note": "Live active listing verification on registry.modelcontextprotocol.io"
     }
   ],
