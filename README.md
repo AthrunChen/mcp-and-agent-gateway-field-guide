@@ -17,18 +17,18 @@ Reproduce anytime with zero credentials via `npm run benchmark`:
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> Last measured (UTC): `2026-12-27T05:40:26.820Z` | Discovery probes: **8/8 PASS** | Official MCP Registry verified active: **5 servers** | Full interactive benchmark page: [Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/) (JSON: [live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json))
+> Last measured (UTC): `2026-12-27T10:42:08.533Z` | Discovery probes: **8/8 PASS** | Official MCP Registry verified active: **5 servers** | Full interactive benchmark page: [Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/) (JSON: [live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json))
 
 | Discovery & Gateway Probe | Endpoint | Status | Median Latency | Result |
 | --- | --- | :---: | :---: | :---: |
-| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 744 ms | PASS |
-| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 398 ms | PASS |
-| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 330 ms | PASS |
-| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 357 ms | PASS |
-| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 1061 ms | PASS |
-| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 1138 ms | PASS |
-| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 367 ms | PASS |
-| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 820 ms | PASS |
+| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 685 ms | PASS |
+| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 293 ms | PASS |
+| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 271 ms | PASS |
+| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 276 ms | PASS |
+| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 864 ms | PASS |
+| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 959 ms | PASS |
+| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 340 ms | PASS |
+| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 618 ms | PASS |
 
 <!-- LIVE_BENCHMARKS_END -->
 
@@ -41,6 +41,8 @@ Reproduce anytime with zero credentials via `npm run benchmark`:
 | **Planner / Tool Orchestration** | `claude-opus-5-6` · `claude-sonnet-5-6` · `gpt-6.3-astra` · `gemini-4-carbon` | Anthropic / OpenAI / Gemini |
 | **Fast Worker / JSON Extraction** | `gpt-6.2-sol` · `gemini-3.8-flash` · `qwen-3.8-max` · `kimi-k2.7-code` | OpenAI Chat & Responses |
 | **429/5xx Automatic Fallback** | `deepseek-v4.1-flash` · `deepseek-v4-pro` · `glm-5.3-flash` · `minimax-m3` | OpenAI Compatible |
+
+> Head-to-head model selection guides: [Claude Opus 5.6 vs GPT-6.3 Astra](https://ainestracloud.com/compare/claude-opus-5-6-vs-gpt-6-3-astra/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide) · [DeepSeek V4 vs Claude Sonnet 5.6](https://ainestracloud.com/compare/deepseek-v4-vs-claude-sonnet-5-6/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide).
 
 ---
 
