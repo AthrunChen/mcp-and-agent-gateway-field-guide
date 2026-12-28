@@ -17,18 +17,18 @@ Reproduce anytime with zero credentials via `npm run benchmark`:
 
 <!-- LIVE_BENCHMARKS_START -->
 
-> Last measured (UTC): `2026-12-27T17:38:47.736Z` | Discovery probes: **8/8 PASS** | Official MCP Registry verified active: **5 servers** | Full interactive benchmark page: [Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/) (JSON: [live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json))
+> Last measured (UTC): `2026-12-28T00:47:22.645Z` | Discovery probes: **8/8 PASS** | Official MCP Registry verified active: **5 servers** | Full interactive benchmark page: [Live Benchmarks](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/benchmarks/) (JSON: [live-benchmarks.json](https://athrunchen.github.io/mcp-and-agent-gateway-field-guide/data/live-benchmarks.json))
 
 | Discovery & Gateway Probe | Endpoint | Status | Median Latency | Result |
 | --- | --- | :---: | :---: | :---: |
-| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 587 ms | PASS |
-| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 270 ms | PASS |
-| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 284 ms | PASS |
-| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 262 ms | PASS |
-| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 920 ms | PASS |
-| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 1014 ms | PASS |
-| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 343 ms | PASS |
-| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 760 ms | PASS |
+| MCP Discovery Manifest | `ainestracloud.com/.well-known/mcp.json` | HTTP 200 | 690 ms | PASS |
+| A2A Agent Card | `ainestracloud.com/.well-known/agent-card.json` | HTTP 200 | 277 ms | PASS |
+| Agent Skills Index | `ainestracloud.com/.well-known/agent-skills/index.json` | HTTP 200 | 308 ms | PASS |
+| Marketing llms.txt | `ainestracloud.com/llms.txt` | HTTP 200 | 284 ms | PASS |
+| Full Docs Markdown | `docs.ainestracloud.com/llms-full.txt` | HTTP 200 | 1088 ms | PASS |
+| Gateway Edge Health | `api.ainestracloud.com/health` | HTTP 200 | 1165 ms | PASS |
+| Public Pricing JSON | `api.ainestracloud.com/api/v1/pricing/public` | HTTP 200 | 333 ms | PASS |
+| Official MCP Registry | `registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen` | HTTP 200 | 632 ms | PASS |
 
 <!-- LIVE_BENCHMARKS_END -->
 
@@ -93,11 +93,11 @@ docker run --rm -i -e AINESTRA_API_KEY="sk-your-key" ghcr.io/athrunchen/ainestra
 
 ---
 
-## Live Official Ecosystem Integrations (19 Official Upstream Merges · 430K+★)
+## Live Official Ecosystem Integrations (20 Official Upstream Merges · 502.5K★)
 
 - **[Official Global MCP Registry (5 Live Active Servers)](https://registry.modelcontextprotocol.io/v0.1/servers?search=AthrunChen) + [ToolSDK MCP Registry (`#2480`/`#2489`)](https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/2480) + 5/5 Multi-Arch GHCR Docker**: Published with MCP `2025-03-26` tool annotations, strict schemas, SHA-256 `.mcpb` bundles, **5/5 Glama listings**, and public `linux/amd64` + `linux/arm64` containers (`v1.4.0` SSRF-hardened `ainestra-multimodal-mcp`, `v1.2.0` `hyperframes-ai-assets`, `prompt-cache-radar`, `mcp-tool-token-budget`, `toonflow-media-bridge`).
-- **[Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra), [ComfyUI-Manager (`#3804`)](https://github.com/Comfy-Org/ComfyUI-Manager/pull/3804) & [Hermes Agent Plugin `v1.0.1`](https://github.com/AthrunChen/hermes-provider-ainestra)**: Live plugin `athrunchen/ainestra` on Dify Marketplace, 1-click official ComfyUI-Manager install, and pure `hermes_sdk` plugin submitted to `276.5K★` [NousResearch/hermes-agent#177076](https://github.com/NousResearch/hermes-agent/pull/177076).
-- **Heavyweight Upstream Merges & Curated Directories (19 Official Merges)**: Merged upstream in [Claw Code (194K★, `#4120`)](https://github.com/ultraworkers/claw-code/pull/4120), [MoneyPrinterTurbo (150.9K★, `#2003`)](https://github.com/harry0703/MoneyPrinterTurbo/pull/2003), [Fabric (45K★, `#2497`)](https://github.com/danielmiessler/Fabric/pull/2497), [ComfyUI-Manager (17.2K★, `#3804`)](https://github.com/Comfy-Org/ComfyUI-Manager/pull/3804), [ModelScope FunClip (6.7K★, `#281`)](https://github.com/modelscope/FunClip/pull/281), [OpenConnector (6.5K★, `#1227`)](https://github.com/oomol-lab/open-connector/pull/1227), [DeepChat (`#2793`)](https://github.com/ThinkInAIXYZ/deepchat/pull/2793), ToolSDK MCP Registry, TensorBlock MCP Index, [Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/), and [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets) — full directory at [ainestracloud.com/ecosystem/](https://ainestracloud.com/ecosystem/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide).
+- **[Official Dify Marketplace](https://marketplace.dify.ai/plugins/athrunchen/ainestra), [ComfyUI-Manager (`#3804`)](https://github.com/Comfy-Org/ComfyUI-Manager/pull/3804), [Hermes Plugin `v1.0.1`](https://github.com/AthrunChen/hermes-provider-ainestra) & [SillyTavern `v1.0.0`](https://github.com/AthrunChen/sillytavern-ainestra-cloud)**: Live plugin `athrunchen/ainestra` on Dify Marketplace, 1-click official ComfyUI-Manager install, pure `hermes_sdk` plugin **maintainer `VERIFIED + LGTM`** on `276.6K★` [NousResearch/hermes-agent#177076](https://github.com/NousResearch/hermes-agent/pull/177076), and native SillyTavern `1.20+` Custom Provider API v1 extension (`sillytavern-ainestra-cloud`).
+- **Heavyweight Upstream Merges & Curated Directories (20 Official Merges)**: Merged upstream in [Claw Code (194K★, `#4120`)](https://github.com/ultraworkers/claw-code/pull/4120), [MoneyPrinterTurbo (150.9K★, `#2003`)](https://github.com/harry0703/MoneyPrinterTurbo/pull/2003), [Chinese Indie Dev (63K★, `#2729`)](https://github.com/1c7/chinese-independent-developer/pull/2729), [Fabric (45K★, `#2497`)](https://github.com/danielmiessler/Fabric/pull/2497), [ComfyUI-Manager (17.2K★, `#3804`)](https://github.com/Comfy-Org/ComfyUI-Manager/pull/3804), [ModelScope FunClip (6.7K★, `#281`)](https://github.com/modelscope/FunClip/pull/281), [OpenConnector (6.5K★, `#1227`)](https://github.com/oomol-lab/open-connector/pull/1227), [DeepChat (`#2793`)](https://github.com/ThinkInAIXYZ/deepchat/pull/2793), ToolSDK MCP Registry, TensorBlock MCP Index, [Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/), and [Awesome Agent Skills](https://sagargupta.online/awesome-skills/?q=HyperFrames%20AI%20Assets) — plus active agent-framework PRs in [Pipecat (`#7728`)](https://github.com/pipecat-ai/pipecat/pull/7728), [CAMEL (`#4685`)](https://github.com/camel-ai/camel/pull/4685) & [OpenCodex (`#10303`)](https://github.com/lidge-jun/opencodex/pull/10303); full directory at [ainestracloud.com/ecosystem/](https://ainestracloud.com/ecosystem/?utm_source=github&utm_medium=oss&utm_campaign=mcp-and-agent-gateway-field-guide).
 
 ---
 
